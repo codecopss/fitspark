@@ -4,7 +4,7 @@
 
 ## 🌟 Features
 
-- 🏋️‍♂️ Workout Tracker
+- 🏋️‍♂️ Workout Trackergut
 - 📈 Progress Visualization
 - 🍎 Nutrition Section
 - 👤 Editable User Profile
