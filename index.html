@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>codecopss | Flat Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            /* Prevent horizontal overflow from off-screen elements/shadows */
+            overflow-x: hidden;
+        }
+
+        :root {
+            --charcoal-flat: #1F2937;
+            --flat-red: #EF4444;
+            --flat-yellow: #FACC15;
+            --flat-blue: #2563EB;
+        }
+
+        /* --- Overflow & Responsive Heading fixes --- */
+        h1, h2, h3, p, div {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        img, .card-flat {
+            max-width: 100%;
+            height: auto;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 7.5vw, 6.5rem);
+            line-height: 1.02;
+        }
+
+        @media (max-width: 420px) {
+            .hero-subtext {
+                font-size: 1rem;
+            }
+        }
+
+        /* Shrink logo font size slightly on smallest screens to prevent cutting */
+        @media (max-width: 380px) {
+            .logo-text {
+                font-size: 2rem;
+            }
+        }
+
+        /* --- Original Flat Design Styles --- */
+        .card-flat {
+            border: 4px solid var(--charcoal-flat);
+            box-shadow: 8px 8px 0px 0px var(--charcoal-flat);
+            transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 0;
+            cursor: pointer;
+        }
+
+        .card-flat:hover,
+        .card-flat.card-animate {
+            box-shadow: 12px 12px 0px 0px var(--flat-red);
+            transform: translate(-4px, -4px);
+        }
+
+        .card-flat.hover-blue:hover,
+        .card-flat.hover-blue.card-animate {
+            box-shadow: 12px 12px 0px 0px var(--flat-blue) !important;
+            transform: translate(-4px, -4px) !important;
+        }
+
+        .card-flat.hover-yellow:hover,
+        .card-flat.hover-yellow.card-animate {
+            box-shadow: 12px 12px 0px 0px var(--flat-yellow) !important;
+            transform: translate(-4px, -4px) !important;
+        }
+
+        .btn-flat {
+            border: 3px solid var(--charcoal-flat);
+            border-radius: 0;
+            box-shadow: 4px 4px 0px 0px var(--charcoal-flat);
+            transition: all 0.1s linear;
+        }
+
+        .btn-flat:hover {
+            box-shadow: 0px 0px 0px 0px var(--charcoal-flat);
+            transform: translate(4px, 4px);
+        }
+
+        /* --- Custom Mobile Nav Styles to match Flat Theme --- */
+        .mobile-nav-item {
+            /* Inherit the button styles for a flat aesthetic */
+            display: block;
+            border: 3px solid var(--charcoal-flat);
+            border-radius: 0;
+            box-shadow: 4px 4px 0px 0px var(--charcoal-flat);
+            transition: all 0.1s linear;
+            text-align: center;
+        }
+
+        .mobile-nav-item:hover {
+            /* Use the button hover effect */
+            box-shadow: 0px 0px 0px 0px var(--charcoal-flat);
+            transform: translate(4px, 4px);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'flat-red': '#EF4444',
+                        'flat-yellow': '#FACC15',
+                        'flat-blue': '#2563EB',
+                        'charcoal-flat': '#1F2937',
+                    }
+                }
+            }
+        }
+        
+        // --- MOBILE MENU TOGGLE LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // If a link is clicked, hide the menu
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        menu.classList.add('hidden');
+                    }
+                });
+            });
+        
+            // --- Intersection Observer for Scroll Animation (Original) ---
+            const cards = document.querySelectorAll('.scroll-card');
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('card-animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            if ('IntersectionObserver' in window) {
+                cards.forEach(card => {
+                    const customThreshold = card.getAttribute('data-threshold');
+                    const options = customThreshold ? {
+                        ...observerOptions,
+                        threshold: parseFloat(customThreshold)
+                    } : observerOptions;
+
+                    const observer = new IntersectionObserver(observerCallback, options);
+                    observer.observe(card);
+                });
+            } else {
+                cards.forEach(card => card.classList.add('card-animate'));
+            }
+        });
+    </script>
+</head>
+
+<body class="text-charcoal-flat">
+
+    <header class="sticky top-0 z-50 bg-flat-yellow shadow-md border-b-4 border-charcoal-flat">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 
+                flex items-center justify-between w-full">
+
+        <div class="text-3xl md:text-4xl font-black text-charcoal-flat tracking-widest logo-text">
+            codecopss<span class="text-flat-red">.design</span>
+        </div>
+
+        <nav class="hidden sm:flex space-x-8 font-bold">
+            <a href="#hero" class="hover:text-flat-red transition duration-100">HOME</a>
+            <a href="#skills" class="hover:text-flat-red transition duration-100">SKILLS</a>
+            <a href="#projects" class="hover:text-flat-red transition duration-100">PROJECTS</a>
+            <a href="#contact" class="hover:text-flat-red transition duration-100">CONTACT</a>
+        </nav>
+
+        <button id="mobile-menu-btn" class="sm:hidden p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+
+    <nav id="mobile-menu" class="hidden flex-col bg-flat-yellow sm:hidden p-4">
+        <a href="#hero" class="mobile-nav-item py-3 px-6 m-2 font-bold bg-white text-charcoal-flat hover:bg-flat-red hover:text-white">HOME</a>
+        <a href="#skills" class="mobile-nav-item py-3 px-6 m-2 font-bold bg-white text-charcoal-flat hover:bg-flat-red hover:text-white">SKILLS</a>
+        <a href="#projects" class="mobile-nav-item py-3 px-6 m-2 font-bold bg-white text-charcoal-flat hover:bg-flat-red hover:text-white">PROJECTS</a>
+        <a href="#contact" class="mobile-nav-item py-3 px-6 m-2 font-bold bg-white text-charcoal-flat hover:bg-flat-red hover:text-white">CONTACT</a>
+    </nav>
+</header>
+
+
+    <main>
+        <section id="hero" class="pt-24 pb-32 bg-flat-red/10 border-b-4 border-charcoal-flat/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-16">
+
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <p class="text-xl font-bold tracking-widest text-flat-red mb-4">
+                        STRIKING USER INTERFACE
+                    </p>
+                    <h1 class="text-7xl md:text-8xl font-black text-charcoal-flat leading-tight mb-6">
+                        CREATING <span class="bg-flat-yellow/50 px-2 py-1">IMPACT.</span> <br> KEEPING IT <span
+                            class="text-flat-blue">BOLD.</span>
+                    </h1>
+                    <p class="text-2xl text-gray-700 mb-10 max-w-xl lg:max-w-none mx-auto hero-subtext">
+                        I am CODECOPSS, a UI Designer practicing in user-centered interfaces that drive faster results.
+                        I transform complex systems into striking, responsive user experiences. Modern design with a
+                        classic and flat aesthetic.
+                    </p>
+                    <a href="#projects"
+                        class="btn-flat inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-white bg-flat-red hover:bg-flat-yellow hover:text-charcoal-flat transition duration-100">
+                        VIEW PROJECTS
+                    </a>
+                </div>
+
+                <div class="lg:w-1/2 w-full max-w-lg lg:max-w-full">
+                    <div class="w-full aspect-square bg-flat-yellow card-flat flex items-center justify-center">
+                        <img src="https://placehold.co/800x800/2563EB/FACC15?text=DESIGN,+REFINE,+BUILD."
+                            alt="Flat Design Code Visual" class="w-full h-full object-cover p-6" loading="lazy"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x800/2563EB/FACC15?text=UI+DESIGN+VISUAL';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-24 bg-flat-blue/5 border-b-4 border-charcoal-flat/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-5xl font-black text-charcoal-flat text-center mb-16">
+                    [DESIGN UNDERSTANDING]
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <div class="p-8 card-flat scroll-card bg-white hover-blue" data-threshold="0.5">
+                        <h3 class="text-3xl font-black text-flat-blue mb-4">VISUAL UI DESIGN</h3>
+                        <p class="text-lg text-gray-700 mb-6">
+                            Mastering the visual hierarchy and aesthetics to ensure intuitive, accessible, and on-brand
+                            digital products across all screens.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">USECASE</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">PROTOTYPING</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">DESIGN
+                                SYSTEMS</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">TYPOGRAPHY</span>
+                        </div>
+                    </div>
+
+                    <div class="p-8 card-flat scroll-card bg-white hover-red" data-threshold="0.5">
+                        <h3 class="text-3xl font-black text-flat-red mb-4">UX METHODOLOGY</h3>
+                        <p class="text-lg text-gray-700 mb-6">
+                            Applying human-centered design to solve complex user problems through research, iterative
+                            testing, and robust flow mapping.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="bg-flat-red text-white text-base font-bold px-3 py-1 border-2 border-charcoal-flat">USER
+                                RESEARCH</span>
+                            <span
+                                class="bg-flat-red text-white text-base font-bold px-3 py-1 border-2 border-charcoal-flat">WIREFRAMING</span>
+                            <span
+                                class="bg-flat-red text-white text-base font-bold px-3 py-1 border-2 border-charcoal-flat">FLOW
+                                MAPPING</span>
+                            <span
+                                class="bg-flat-red text-white text-base font-bold px-3 py-1 border-2 border-charcoal-flat">ACCESSIBILITY
+                                (WCAG)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-8 card-flat scroll-card bg-white hover-yellow" data-threshold="0.5">
+                        <h3 class="text-3xl font-black text-flat-yellow mb-4">DESIGN & DEV HANDOFF</h3>
+                        <p class="text-lg text-gray-700 mb-6">
+                            Bridging the gap between design and development by creating pixel-perfect, component-based,
+                            and developer-ready assets.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">HTML/CSS</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">TAILWIND
+                                CSS</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">REACT
+                                (Components)</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-base font-bold px-3 py-1 border-2 border-charcoal-flat">VERSION
+                                CONTROL (Git)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-32 bg-white border-y-4 border-charcoal-flat">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-5xl md:text-6xl font-black text-charcoal-flat text-center mb-6">
+                    [LATEST PROJECTS]
+                </h2>
+                <p class="text-xl text-gray-700 text-center max-w-3xl mx-auto mb-20">
+                    User-focused solutions with bold visual impact. See the on-scroll effect in action below!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+
+                    <div class="bg-flat-red/10 p-8 card-flat scroll-card hover-red" data-threshold="0.4">
+                        <h3 class="text-2xl font-black text-flat-red mb-4">SaaS Platform Redesign</h3>
+                        <p class="text-lg text-charcoal-flat mb-6">
+                            Led the complete visual redesign to improve user engagement and data consumption. Developed
+                            a cohesive Design System for the new component library.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="bg-flat-red text-white text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">DESIGN
+                                SYSTEM</span>
+                            <span
+                                class="bg-flat-red text-white text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">FIGMA</span>
+                        </div>
+                        <a href="#"
+                            class="inline-block text-flat-blue hover:text-flat-red font-black text-lg transition duration-100">
+                            READ CASE STUDY
+                        </a>
+                    </div>
+
+                    <div class="bg-flat-yellow/10 p-8 card-flat scroll-card hover-yellow" data-threshold="0.4">
+                        <h3 class="text-2xl font-black text-flat-yellow mb-4">E-commerce Checkout Flow</h3>
+                        <p class="text-lg text-charcoal-flat mb-6">
+                            Designed a mobile-first checkout flow that reduced cart abandonment by 15% (validated by A/B
+                            testing). Focused on clear hierarchy and speed perception in the UI.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">UX
+                                OPTIMIZATION</span>
+                            <span
+                                class="bg-flat-yellow text-charcoal-flat text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">MOBILE
+                                FIRST</span>
+                        </div>
+                        <a href="#"
+                            class="inline-block text-flat-blue hover:text-flat-red font-black text-lg transition duration-100">
+                            READ CASE STUDY
+                        </a>
+                    </div>
+
+                    <div class="bg-flat-blue/10 p-8 card-flat scroll-card hover-blue" data-threshold="0.4">
+                        <h3 class="text-2xl font-black text-flat-blue mb-4">Data Visualization Dashboard</h3>
+                        <p class="text-lg text-charcoal-flat mb-6">
+                            Simplified complex data into actionable dashboards. Created a highly accessible,
+                            customizable interface to allow users to filter and visualize metrics efficiently.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="bg-flat-blue text-white text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">DATA
+                                VISUALS</span>
+                            <span
+                                class="bg-flat-blue text-white text-sm font-bold px-3 py-1.5 border-2 border-charcoal-flat">ACCESSIBILITY</span>
+                        </div>
+                        <a href="#"
+                            class="inline-block text-flat-blue hover:text-flat-red font-black text-lg transition duration-100">
+                            READ CASE STUDY
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-flat-red py-16 border-t-4 border-b-4 border-charcoal-flat">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4">
+                    LET'S BUILD SOMETHING BOLD
+                </h2>
+                <p class="text-xl text-gray-100 mb-8">
+                    I'm currently available for freelance projects and new roles. Click below to initiate contact.
+                </p>
+                <a href="#contact"
+                    class="btn-flat inline-flex items-center justify-center px-10 py-4 text-xl font-bold text-charcoal-flat bg-flat-yellow hover:bg-white transition duration-100">
+                    CONNECT NOW
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-charcoal-flat text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-4xl font-black mb-6 text-flat-yellow">GET IN TOUCH</h3>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Email me or connect on X to discuss project opportunities. 
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center space-y-6 md:space-y-0 md:space-x-16">
+                <a href="mailto:thecodecopss@gmail.com"
+                    class="text-2xl font-black text-flat-red hover:text-flat-yellow transition">
+                    thecodecopss@gmail.com
+                </a>
+                <a href="https://x.com/webthre3" class="text-2xl font-black text-flat-red hover:text-flat-yellow transition">
+                    x.com/webthre3
+                </a>
+                 <a href="https://github.com/codecopss" class="text-2xl font-black text-flat-red hover:text-flat-yellow transition">
+                    github.com/codecopss
+                </a>
+            </div>
+
+            <p class="text-base text-gray-500 mt-16">
+                &copy; 2026 CODECOPSS. CODE IS LAW.
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>
